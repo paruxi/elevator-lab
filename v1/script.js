@@ -1,5 +1,8 @@
 const elevator = document.getElementById("elevator")
 const floors = document.querySelector(".floors")
+const floorPosition = [408, 306, 204, 102, 0]
+let currentFloor = floorPosition[0]
+
 // let y = 0 // current position (px)
 // const speed = 120 // px per second
 // let last = performance.now()
@@ -16,15 +19,25 @@ const floors = document.querySelector(".floors")
 // }
 // requestAnimationFrame(tick)
 
-elevator.animate(
-  [{ transform: "translateY(0)" }, { transform: "translateY(408px)" }],
-  { duration: 3000 },
-)
-
 floors.addEventListener("click", (e) => {
   const button = e.target.closest(".floorButton")
   if (!button) {
     return
   }
-  console.log("button:", button)
+  // console.log("button:", button)
+  let clickedFloor = button.textContent
+  let callingFloor = floorPosition[clickedFloor - 1]
+  console.log("callingFloor", callingFloor)
+  moveElevator(currentFloor, callingFloor)
+  currentFloor = callingFloor
 })
+
+function moveElevator(currentFloor, callingFloor) {
+  elevator.animate(
+    [
+      { transform: `translateY(${currentFloor}px)` },
+      { transform: `translateY(${callingFloor}px)` },
+    ],
+    { duration: 3000, fill: "forwards", easing: "ease-in-out" },
+  )
+}
