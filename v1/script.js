@@ -1,43 +1,43 @@
 const elevator = document.getElementById("elevator")
 const floors = document.querySelector(".floors")
 const floorPosition = [408, 306, 204, 102, 0]
-let currentFloor = floorPosition[0]
+// let currentFloor = floorPosition[0]
 
-// let y = 0 // current position (px)
-// const speed = 120 // px per second
-// let last = performance.now()
+const elState = {
+  callingFloor: 1,
+  currentFloor: 1,
+}
 
-// function tick(now) {
-//   const dt = (now - last) / 1000 // seconds since last frame
-//   last = now
-
-//   y += speed * dt
-//   if (y > window.innerHeight - 50) y = 0 // wrap around
-
-//   box.style.transform = `translateY(${y}px)`
-//   requestAnimationFrame(tick)
-// }
-// requestAnimationFrame(tick)
+function getElMovingState() {
+  if (elState.currentFloor === elState.callingFloor) {
+    return "idle"
+  }
+  return "moving"
+}
 
 floors.addEventListener("click", (e) => {
   const button = e.target.closest(".floorButton")
   if (!button) {
     return
   }
+  if (getElMovingState() === "moving") {
+    return
+  }
   // console.log("button:", button)
   let clickedFloor = button.textContent
-  let callingFloor = floorPosition[clickedFloor - 1]
-  console.log("callingFloor", callingFloor)
-  moveElevator(currentFloor, callingFloor)
-  currentFloor = callingFloor
+  elState.callingFloor = floorPosition[clickedFloor - 1]
+
+  moveElevator()
 })
 
-function moveElevator(currentFloor, callingFloor) {
-  elevator.animate(
+async function moveElevator() {
+  const animation = elevator.animate(
     [
-      { transform: `translateY(${currentFloor}px)` },
-      { transform: `translateY(${callingFloor}px)` },
+      { transform: `translateY(${elState.currentFloor}px)` },
+      { transform: `translateY(${elState.callingFloor}px)` },
     ],
     { duration: 3000, fill: "forwards", easing: "ease-in-out" },
   )
+  await animation.finished
+  elState.currentFloor = elState.callingFloor
 }
