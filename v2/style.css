@@ -1,0 +1,19 @@
+#elevator {
+  width: 50px;
+  height: 50px;
+  background: tomato;
+  position: absolute;
+  margin-top: 50px;
+  margin-left: 200px;
+}
+.building {
+  margin: 50px;
+}
+.floors {
+  list-style: none;
+}
+
+.floor {
+  height: 100px;
+  border: 1px solid;
+}
